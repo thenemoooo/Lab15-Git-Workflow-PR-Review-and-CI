@@ -55,7 +55,7 @@ remote: - Required status check "build" is expected.
 
 ## Хэсэг 2: PR #1 (multiply, divide)
 
-**PR #1:** https://github.com/thenemoooo/Lab15-Git-Workflow-PR-Review-and-CI/pull/1 (`feature/multiply-divide`)
+**PR #1:** https://github.com/thenemoooo/lab15-sqat/pull/1 (`feature/multiply-divide`)
 
 - `multiply(a, b)` нэмсэн. `divide(a, b)` нь `b == 0` үед `IllegalArgumentException("0-д хуваах боломжгүй")` шиднэ. Бусад тохиолдолд 0 руу тасалдаг бүхэл хуваалт хийнэ: `divide(-7, 2) == -3`.
 - Тестүүдийг BVA-аар (Лекц 8) сонгосон:
@@ -91,7 +91,7 @@ PR #1-ийг 09:14-д нээсэн. **1 цаг гаруй завсарласны
 
 ## Хэсэг 4: PR #2 (улаан CI-ийг зориуд үзэх)
 
-**PR #2:** https://github.com/thenemoooo/Lab15-Git-Workflow-PR-Review-and-CI/pull/2 (`feature/percent`)
+**PR #2:** https://github.com/thenemoooo/lab15-sqat/pull/2 (`feature/percent`)
 
 PR-ыг 3 commit-оор хийсэн. Commit бүрийн Checks-ийн дүн PR-ын түүхэнд хадгалагдсан:
 
