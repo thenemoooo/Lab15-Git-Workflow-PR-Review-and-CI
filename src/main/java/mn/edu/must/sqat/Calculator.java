@@ -18,7 +18,10 @@ public final class Calculator {
         return a - b;
     }
 
-    // TODO (PR #1): multiply(int a, int b) нэмэх
+    /** Хоёр тооны үржвэр. */
+    public int multiply(int a, int b) {
+        return a * b;
+    }
 
     // TODO (PR #1): divide(int a, int b) нэмэх
     //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх

@@ -33,7 +33,33 @@ class CalculatorTest {
         assertEquals(-4, calc.subtract(3, 7));
     }
 
-    // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
+    @Test
+    @DisplayName("multiply: эерэг тоонууд")
+    void multiplyPositive() {
+        assertEquals(12, calc.multiply(3, 4));
+    }
+
+    @Test
+    @DisplayName("multiply: 0-ээр үржих (зааг утга)")
+    void multiplyByZero() {
+        assertEquals(0, calc.multiply(7, 0));
+        assertEquals(0, calc.multiply(0, -7));
+    }
+
+    @Test
+    @DisplayName("multiply: нэг сөрөг, хоёр сөрөг")
+    void multiplyNegative() {
+        assertEquals(-12, calc.multiply(-3, 4));
+        assertEquals(12, calc.multiply(-3, -4));
+    }
+
+    @Test
+    @DisplayName("multiply: 1 бол нэгж элемент")
+    void multiplyByOne() {
+        assertEquals(-9, calc.multiply(-9, 1));
+    }
+
+    // TODO (PR #1): divide-ын тестүүд нэмэх
     //   - divide(10, 2) == 5
     //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
 }
