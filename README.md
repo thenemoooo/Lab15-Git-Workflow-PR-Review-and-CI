@@ -89,6 +89,65 @@ PR #1-ийг 09:14-д нээсэн. **1 цаг гаруй завсарласны
 
 Бүх сэтгэгдэлд хариулсны дараа CI ногоон болсон. Ruleset-ийн шаардлага (PR + `build`) хангагдсан тул **Squash and merge** хийсэн.
 
+## Хэсэг 4: PR #2 (улаан CI-ийг зориуд үзэх)
+
+**PR #2:** https://github.com/thenemoooo/Lab15-Git-Workflow-PR-Review-and-CI/pull/2 (`feature/percent`)
+
+PR-ыг 3 commit-оор хийсэн. Commit бүрийн Checks-ийн дүн PR-ын түүхэнд хадгалагдсан:
+
+| Commit | Агуулга | CI | Локал лог |
+|---|---|---|---|
+| `d5f715c` | `Percent_Of`-ийн зориуд муу хувилбар | ❌ Checkstyle | `results/pr2-1-checkstyle.txt` |
+| `3c81e87` | Зөвхөн хэв маягийг зассан (`percentOf`, `{}`, `a * 100.0 / b`), тест нэмээгүй | ❌ JaCoCo | `results/pr2-2-coverage.txt` |
+| `da14ea0` | `percentOf`-д 3 тест (`b == 0` салааг оролцуулсан) | ✅ | `results/pr2-3-green.txt` |
+
+CI-ийн логийн мөрүүдийг `results/ci-pr2-1-checkstyle.txt` болон `results/ci-pr2-2-coverage.txt`-д хадгалсан.
+
+**1-р commit: Checkstyle-ийн 6 зөрчил:**
+
+```
+[ERROR] Calculator.java:[45,19] (naming) MethodName: Name 'Percent_Of' must match pattern '^[a-z][a-zA-Z0-9]*$'.
+[ERROR] Calculator.java:[46,9] (blocks) NeedBraces: 'if' construct must use '{}'s.
+[ERROR] Calculator.java:[47,17] (whitespace) WhitespaceAround: '*' is not followed by whitespace.
+[ERROR] Calculator.java:[47,17] (whitespace) WhitespaceAround: '*' is not preceded with whitespace.
+[ERROR] Calculator.java:[47,23] (whitespace) WhitespaceAround: '/' is not followed by whitespace.
+[ERROR] Calculator.java:[47,23] (whitespace) WhitespaceAround: '/' is not preceded with whitespace.
+[ERROR] Failed to execute goal ...maven-checkstyle-plugin:3.3.1:check (checkstyle-check) ...: You have 6 Checkstyle violations.
+```
+
+**2-р commit: JaCoCo-гийн хаалга:**
+
+```
+[INFO] You have 0 Checkstyle violations.
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[WARNING] Rule violated for bundle lab15-review-ci: lines covered ratio is 0.70, but expected minimum is 0.80
+[ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.12:check (coverage-check) ...: Coverage checks have not been met.
+```
+
+**3-р commit: ногоон:** `You have 0 Checkstyle violations`, `Tests run: 19`, `All coverage checks have been met`, `BUILD SUCCESS`. Эхний хоёр commit-ын үед PR-ын merge төлөв `BLOCKED` байсан. Ногоон болсны дараа `CLEAN` болж, **Squash and merge** хийсэн.
+
+**Яагаад эхний логт JaCoCo гараагүй вэ?** Maven-ий lifecycle үе шатууд дарааллаар ажилладаг: `validate → compile → test → package → verify`. Аль нэг үе шат унавал дараагийнх нь ажиллахгүй. `pom.xml`-д Checkstyle-ийн `check` нь хамгийн эхний **validate** үе шатанд холбогдсон. Тиймээс хэв маягийн зөрчил байхад build тэнд зогсож, код хөрвүүлэгдэхгүй, тест ажиллахгүй. Хамгийн сүүлийн **verify** үе шатанд холбогдсон JaCoCo-гийн `check` хүртэл огт хүрээгүй. Хэв маягийг зассаны дараа л build `test`-ийг давж `verify` хүртэл очсон. Тэгэхэд л `percentOf`-ийн тестгүй 3 мөр хамралтыг 0.70 болгосныг JaCoCo илрүүлсэн.
+
+## Нэмэлт даалгавар: AI review ба хүний review-ийн харьцуулалт
+
+PR #1-ийн diff-ийг AI-д (Claude Opus 5.5) `review-checklist.md`-ийн 6 чиглэлээр review хийлгэсэн. Гаралт болон шийдвэрүүд `review-ai.md`-д байна. Үүний дараа өөрөө checklist-ээр review хийсэн. AI-ийн олдворуудыг өөрийн review-ийн үеэр давтаагүй.
+
+| Хэмжүүр | Хүн (өөрийн review) | AI |
+|---|---|---|
+| Олдворын тоо | 3 | 7 (+1 "асуудалгүй" дүгнэлт) |
+| Хүлээн авч зассан | 3 (H-1, H-2, H-3) | 2 (AI-1, AI-2 хэсэгчлэн) |
+| Зөв ажиглалт, засваргүй | 0 | 1 (AI-7) |
+| Үндэслэлтэйгээр няцаасан | 0 | 2 (AI-4, AI-6) |
+| Худал дохио | 0 | 2 (AI-3, AI-5) → **2/7 ≈ 29%** |
+| Давхцсан олдвор | 0 | 0 |
+| Голлон олсон төрөл | Тестийн нэр ба агуулгын зөрүү, Javadoc-д түүх бичсэн, тестийн эрэмбийн тэгш хэм | int-ийн overflow-ийн зааг утга, загварын санал (static, constant, parameterized) |
+
+AI нь хүний анзаараагүй **зааг утгын** асуудлыг (`MIN_VALUE / -1`, multiply overflow) секундэд олсон. Энэ нь Лекц 15-ын "AI нь мартагдсан зааг шалгалтад сайн" гэсэн дүгнэлттэй таарч байна. Харин хүний 3 олдвор бүгд **утга ба контекст** талын байсан: тестийн нэр агуулгаа илэрхийлж байгаа эсэх, Javadoc-ийн зорилго. AI эдгээрийг огт дурдаагүй. AI-ийн олдворын 2/7 ≈ 29% нь худал дохио байсан. Хоёулаа starter-ийн дизайн болон эквивалент ангийг харгалзаагүй санал байсан. Энэ нь лекцэд дурдсан ~25%-тай ойролцоо байна. Дүгнэвэл AI review нь өнгөц ба механик зүйлсийг шүүх эхний шүүлтүүр болж чадсан. Харин олдвор бүрийг хүлээн авах эсэх шийдвэр болон merge-ийн хариуцлага хүн дээр үлдсэн.
+
+## Дүгнэлт
+
+Review нь CI-ийн барьж чадахгүй утгын асуудлуудыг олсон: тестийн нэр доторх assert-уудтайгаа зөрөх, Javadoc кодыг биш түүхийг бичих зэрэг нь хэв маягийн дүрэм ч, хамралтын хувь ч хэзээ ч улаан болгохгүй зүйл юм. Харин CI нь хүний алгасаж магадгүй механик зүйлсийг нэг ч алдаагүй, commit бүр дээр барьсан: `Percent_Of`-ийн 6 хэв маягийн зөрчил болон тестгүй 3 мөрийг (хамралт 0.70) секундэд илрүүлж, merge-ийг платформын түвшинд түгжсэн. Branch protection нь "яаралтай" гэсэн шалтгаар main руу шууд push хийх боломжийг бүрэн хаасныг `GH013`-ийн татгалзал харуулсан. Лекц 15-ын "жижиг PR, түргэн эргэлт" зарчим миний туршлагаар батлагдсан. PR #1-ийн кодын diff ердөө ~85 мөр байсан тул 1 цагийн завсарлагын дараа мөр бүрийг уншиж 3 бодит олдвор олж чадсан бөгөөд засвар бүр тусдаа commit болж PR-ын түүхэнд үлдсэн. PR #2-ын улаан → улаан → ногоон түүх Maven-ий lifecycle-ийн хаалгууд дарааллаар ажилладгийг бодитоор харуулсан. AI review нь хурдан эхний шүүлтүүр болсон ч олдворынх нь гуравны нэг орчим нь худал эсвэл хүрээнээс гадуур байсан тул эцсийн шийдвэрийг хүн гаргах ёстой гэдгийг ойлгосон. Энэ процессыг (feature branch, тайлбартай PR, checklist-тэй review, CI gate) курсын болон цаашдын төслүүддээ хэрэглэнэ.
+
 ## Review
 
 PR бүрийг `review-checklist.md`-ээр шалгана.
