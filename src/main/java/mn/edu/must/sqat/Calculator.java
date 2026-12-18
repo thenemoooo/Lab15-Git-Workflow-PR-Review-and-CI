@@ -18,13 +18,20 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /**
+     * Хоёр тооны үржвэр.
+     *
+     * <p>add, subtract-тэй адил int-ийн арифметик: хязгаараас хэтэрвэл exception шидэлгүй
+     * эргэж ороно (multiply(65536, 65536) == 0).</p>
+     */
     public int multiply(int a, int b) {
         return a * b;
     }
 
     /**
      * Бүхэл хуваалт: Java-гийн {@code /} шиг 0 руу тасална (divide(-7, 2) == -3).
+     *
+     * <p>Цорын ганц overflow: divide(Integer.MIN_VALUE, -1) нь Integer.MIN_VALUE буцаана.</p>
      *
      * @throws IllegalArgumentException b == 0 үед
      */

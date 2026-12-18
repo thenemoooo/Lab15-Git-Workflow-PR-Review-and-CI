@@ -61,6 +61,13 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: int-ийн хязгаараас хэтэрвэл эргэж орно")
+    void multiplyOverflowWrapsAround() {
+        assertEquals(0, calc.multiply(65536, 65536));
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
     @DisplayName("divide: үлдэгдэлгүй хуваалт")
     void divideExact() {
         assertEquals(5, calc.divide(10, 2));
@@ -84,6 +91,13 @@ class CalculatorTest {
     @DisplayName("divide: хуваагдагч 0")
     void divideZeroDividend() {
         assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 бол цорын ганц overflow")
+    void divideMinValueByMinusOneOverflows() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
+        assertEquals(-Integer.MAX_VALUE, calc.divide(Integer.MAX_VALUE, -1));
     }
 
     @Test
