@@ -1,10 +1,10 @@
 package mn.edu.must.sqat;
 
 /**
- * Лаб 15 — Энгийн тооны машин.
+ * Лаб 15 — Энгийн тооны машин: int-ийн дөрвөн үйлдэл.
  *
- * <p>add, subtract нь эхлэлийн код; multiply, divide-ыг PR #1-ээр
- * тесттэй нь хамт нэмэв.</p>
+ * <p>Бүх арга Java-гийн int арифметикийг дагана. Цорын ганц онцгой тохиолдол нь
+ * 0-д хуваах бөгөөд {@link #divide(int, int)} үед IllegalArgumentException шиднэ.</p>
  */
 public final class Calculator {
 

@@ -55,9 +55,10 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("multiply: 1 бол нэгж элемент")
+    @DisplayName("multiply: 1 бол нэгж элемент (x·1 ба 1·x)")
     void multiplyByOne() {
         assertEquals(-9, calc.multiply(-9, 1));
+        assertEquals(9, calc.multiply(1, 9));
     }
 
     @Test
@@ -97,6 +98,11 @@ class CalculatorTest {
     @DisplayName("divide: MIN_VALUE / -1 бол цорын ганц overflow")
     void divideMinValueByMinusOneOverflows() {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
+    @DisplayName("divide: MAX_VALUE / -1 overflow-гүй")
+    void divideMaxValueByMinusOneNoOverflow() {
         assertEquals(-Integer.MAX_VALUE, calc.divide(Integer.MAX_VALUE, -1));
     }
 
