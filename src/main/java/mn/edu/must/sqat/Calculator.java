@@ -1,10 +1,10 @@
 package mn.edu.must.sqat;
 
 /**
- * Лаб 15 — Энгийн тооны машин.
+ * Лаб 15 — Энгийн тооны машин: int-ийн дөрвөн үйлдэл.
  *
- * <p>Эхлэлийн код: add, subtract бэлэн байгаа.
- * PR #1-ээр multiply, divide-ыг тесттэй нь хамт нэмнэ.</p>
+ * <p>Бүх арга Java-гийн int арифметикийг дагана. Цорын ганц онцгой тохиолдол нь
+ * 0-д хуваах бөгөөд {@link #divide(int, int)} үед IllegalArgumentException шиднэ.</p>
  */
 public final class Calculator {
 
@@ -18,8 +18,27 @@ public final class Calculator {
         return a - b;
     }
 
-    // TODO (PR #1): multiply(int a, int b) нэмэх
+    /**
+     * Хоёр тооны үржвэр.
+     *
+     * <p>add, subtract-тэй адил int-ийн арифметик: хязгаараас хэтэрвэл exception шидэлгүй
+     * эргэж ороно (multiply(65536, 65536) == 0).</p>
+     */
+    public int multiply(int a, int b) {
+        return a * b;
+    }
 
-    // TODO (PR #1): divide(int a, int b) нэмэх
-    //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх
+    /**
+     * Бүхэл хуваалт: Java-гийн {@code /} шиг 0 руу тасална (divide(-7, 2) == -3).
+     *
+     * <p>Цорын ганц overflow: divide(Integer.MIN_VALUE, -1) нь Integer.MIN_VALUE буцаана.</p>
+     *
+     * @throws IllegalArgumentException b == 0 үед
+     */
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        return a / b;
+    }
 }
