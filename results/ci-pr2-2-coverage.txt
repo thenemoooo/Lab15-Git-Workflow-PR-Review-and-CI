@@ -1,0 +1,6 @@
+build	Build, style check, test, coverage	2026-12-18T02:54:43.4948813Z [INFO] You have 0 Checkstyle violations.
+build	Build, style check, test, coverage	2026-12-18T02:54:45.8999317Z [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in mn.edu.must.sqat.CalculatorTest
+build	Build, style check, test, coverage	2026-12-18T02:54:45.9362844Z [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+build	Build, style check, test, coverage	2026-12-18T02:54:46.1625319Z [WARNING] Rule violated for bundle lab15-review-ci: lines covered ratio is 0.70, but expected minimum is 0.80
+build	Build, style check, test, coverage	2026-12-18T02:54:46.1654688Z [INFO] BUILD FAILURE
+build	Build, style check, test, coverage	2026-12-18T02:54:46.1659682Z [ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.12:check (coverage-check) on project lab15-review-ci: Coverage checks have not been met. See log for details. -> [Help 1]
