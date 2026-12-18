@@ -1,0 +1,20 @@
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2196418Z [ERROR] /home/runner/work/Lab15-Git-Workflow-PR-Review-and-CI/Lab15-Git-Workflow-PR-Review-and-CI/src/main/java/mn/edu/must/sqat/Calculator.java:45:19: Name 'Percent_Of' must match pattern '^[a-z][a-zA-Z0-9]*$'. [MethodName]
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2199002Z [ERROR] /home/runner/work/Lab15-Git-Workflow-PR-Review-and-CI/Lab15-Git-Workflow-PR-Review-and-CI/src/main/java/mn/edu/must/sqat/Calculator.java:46:9: 'if' construct must use '{}'s. [NeedBraces]
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2201048Z [ERROR] /home/runner/work/Lab15-Git-Workflow-PR-Review-and-CI/Lab15-Git-Workflow-PR-Review-and-CI/src/main/java/mn/edu/must/sqat/Calculator.java:47:17: '*' is not followed by whitespace. [WhitespaceAround]
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2203260Z [ERROR] /home/runner/work/Lab15-Git-Workflow-PR-Review-and-CI/Lab15-Git-Workflow-PR-Review-and-CI/src/main/java/mn/edu/must/sqat/Calculator.java:47:17: '*' is not preceded with whitespace. [WhitespaceAround]
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2207190Z [ERROR] /home/runner/work/Lab15-Git-Workflow-PR-Review-and-CI/Lab15-Git-Workflow-PR-Review-and-CI/src/main/java/mn/edu/must/sqat/Calculator.java:47:23: '/' is not followed by whitespace. [WhitespaceAround]
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2209250Z [ERROR] /home/runner/work/Lab15-Git-Workflow-PR-Review-and-CI/Lab15-Git-Workflow-PR-Review-and-CI/src/main/java/mn/edu/must/sqat/Calculator.java:47:23: '/' is not preceded with whitespace. [WhitespaceAround]
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2295653Z [ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[45,19] (naming) MethodName: Name 'Percent_Of' must match pattern '^[a-z][a-zA-Z0-9]*$'.
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2315735Z [ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[46,9] (blocks) NeedBraces: 'if' construct must use '{}'s.
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2317071Z [ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[47,17] (whitespace) WhitespaceAround: '*' is not followed by whitespace.
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2318727Z [ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[47,17] (whitespace) WhitespaceAround: '*' is not preceded with whitespace.
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2339570Z [ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[47,23] (whitespace) WhitespaceAround: '/' is not followed by whitespace.
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2371673Z [ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[47,23] (whitespace) WhitespaceAround: '/' is not preceded with whitespace.
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2404786Z [INFO] BUILD FAILURE
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2410045Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.3.1:check (checkstyle-check) on project lab15-review-ci: You have 6 Checkstyle violations. -> [Help 1]
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2411307Z [ERROR] 
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2411904Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2412991Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2413811Z [ERROR] 
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2414624Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+build	Build, style check, test, coverage	2026-12-18T02:47:43.2415699Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
